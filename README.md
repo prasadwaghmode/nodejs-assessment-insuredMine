@@ -95,5 +95,6 @@ pm2 logs nodejs-assessment
 
 - The supplied dataset has no dedicated `username` column. The search parameter is matched against first name, email and phone.
 - The scheduler is designed for a single application instance. Multi-instance deployments require distributed locking or a job queue.
-- Do not commit `.env` or credentials.
+- Environment variables are configured through `.env`. Refer to `.env.example` for the required configuration.
+- The `.env` file is excluded from version control for security reasons. Configure your own MongoDB connection and other environment variables before running the application.
 - The Postman collection is available at `postman/NodeJS-Assessment.postman_collection.json`. Select the assessment CSV/XLSX file in the upload request.
