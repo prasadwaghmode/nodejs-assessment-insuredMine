@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Node.js Technical Assessment",
+    "description": "Requests for upload, policy search, user aggregation and scheduled messages.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Upload CSV/XLSX",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/upload",
+        "description": "Choose the assessment CSV/XLSX file in the file form-data field."
+      }
+    },
+    {
+      "name": "Search policies by username",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies/search?username=Lura"
+      }
+    },
+    {
+      "name": "Aggregate policies by user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies/aggregate"
+      }
+    },
+    {
+      "name": "Get policies for user ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/policies/user/REPLACE_WITH_USER_OBJECT_ID"
+      }
+    },
+    {
+      "name": "Schedule message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Assessment reminder\",\n  \"day\": \"2026-12-10\",\n  \"time\": \"14:30\"\n}"
+        },
+        "url": "{{baseUrl}}/api/messages/schedule"
+      }
+    },
+    {
+      "name": "List scheduled and delivered messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/messages"
+      }
+    }
+  ]
+}
